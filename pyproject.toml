@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fmforecast"
+version = "0.1.0"
+description = "Demand forecasting with time-series foundation models: existing products and new product launches (cold start), with and without covariates."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+# Primary foundation model (Apache-2.0 weights)
+chronos = ["chronos-forecasting>=2.0"]
+# TimesFM 2.5 (+ XReg covariates). TimesFM 3.0 weights are NON-COMMERCIAL - read the licence.
+timesfm = ["timesfm[torch,xreg]"]
+dev = ["pytest>=7"]
+all = ["chronos-forecasting>=2.0", "timesfm[torch,xreg]", "pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
