@@ -1,0 +1,12 @@
+# files NOT uploaded to Azure ML with job / deployment code
+.git/
+.venv/
+/data/
+/results/
+/build/
+/docs/
+/tests/
+**/__pycache__/
+*.egg-info/
+*.zip
+/config.json

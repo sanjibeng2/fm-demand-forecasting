@@ -1,0 +1,22 @@
+# Azure ML environment for training jobs AND the online endpoint (CPU).
+# Built on top of an Azure ML base image (see azureml/common.py -> BASE_IMAGE).
+name: fmforecast
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # CPU-only PyTorch wheels (much smaller image; the free trial has no GPU quota)
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch>=2.2
+      - chronos-forecasting>=2.0
+      - peft                              # only needed for finetune_mode=lora
+      - numpy>=1.24
+      - pandas>=2.0
+      - scikit-learn>=1.3
+      - scipy>=1.10
+      - matplotlib>=3.7
+      - mlflow
+      - azureml-mlflow                    # metrics show up in Azure ML studio
+      - azureml-inference-server-http     # required for online endpoints with score.py
